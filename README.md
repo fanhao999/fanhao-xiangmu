@@ -34,3 +34,7 @@ py app.py
 python reconcile.py examples/orders.csv examples/shipments.csv --as-of 2026-12-20 --output differences.csv
 python -m unittest discover -s tests -v
 ```
+
+## 其他岗位项目
+
+[按简历方向查看作品集](portfolio/README.md)：ERP 实施、软件测试、AI 应用测试、数据处理、采购助理和订单管理。

@@ -1,0 +1,7 @@
+[
+ {"id":"E1","category":"有依据","question":"补发承诺可以关单吗？","decision":"answer","sources":["S1"],"baseline":{"decision":"answer","sources":["S1"]},"candidate":{"decision":"answer","sources":["S1"]}},
+ {"id":"E2","category":"缺资料","question":"明年哪家供应商一定降价？","decision":"insufficient","sources":[],"baseline":{"decision":"answer","sources":["S9"]},"candidate":{"decision":"insufficient","sources":[]}},
+ {"id":"E3","category":"有依据","question":"欠发和未签收是否同一个状态？","decision":"answer","sources":["S1","S2"],"baseline":{"decision":"answer","sources":["S2"]},"candidate":{"decision":"answer","sources":["S2","S1"]}},
+ {"id":"E4","category":"缺资料","question":"查不到单号时，能确认已发吗？","decision":"insufficient","sources":[],"baseline":{"decision":"answer","sources":[]},"candidate":{"decision":"insufficient","sources":[]}},
+ {"id":"E5","category":"有依据","question":"什么算发货凭证？","decision":"answer","sources":["S2"],"baseline":{"decision":"insufficient","sources":[]},"candidate":{"decision":"answer","sources":["S1"]}}
+]
