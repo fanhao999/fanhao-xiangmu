@@ -1,0 +1,18 @@
+:root{color-scheme:light;--ink:#182b33;--muted:#52656a;--line:#d7e0dc;--canvas:#f6f7f2;--accent:#0e5a50;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+header{border-bottom:1px solid var(--line);background:var(--white)} .bar,main{max-width:1060px;margin:auto;padding-inline:clamp(15px,4vw,45px)}
+.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:15px;gap:12px}
+nav{display:flex;gap:20px}a{color:var(--accent);text-underline-offset:4px}.brand{font-size:20px;font-weight:750;text-decoration:none}
+main{padding-top:44px} .kicker{color:var(--accent);font-size:13px;font-weight:720;letter-spacing:.13em}
+h1{font-size:clamp(32px,5.5vw,50px);line-height:1.15;margin:7px 0 13px;letter-spacing:-.03em}.lead,.help,.empty,footer{color:var(--muted)}
+.lead{margin-bottom:24px}.steps{margin-bottom:18px;color:var(--accent);font-weight:650}
+.grid{overflow:auto;background:var(--white);border:1px solid var(--line);border-radius:10px;margin-block:14px}
+table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{padding:12px 16px;border-bottom:1px solid var(--line)}th{font-size:14px;background:#ecf3ee}tr:last-child td{border-bottom:none}
+.doc{font-weight:700}.badge{display:inline-block;font-size:13px;background:#e5f0eb;border-radius:30px;padding:2px 11px}
+details,section,.empty{background:var(--white);border:1px solid var(--line);border-radius:10px;margin-block:11px;padding:12px 16px}
+summary{cursor:pointer;color:var(--accent);font-weight:700}.inputs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:14px}
+input,select,button{font:inherit;border-radius:6px;border:1px solid #81948e;padding:7px 10px} input,select{width:160px;max-width:100%}
+button{cursor:pointer;color:white;background:var(--accent);border-color:var(--accent);font-weight:650}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #087b6c;outline-offset:3px}
+.alert{padding:12px 16px;border-radius:8px} .error{color:#8e2317;background:#feece5}.success{color:#12494a;background:#e3f3ed}footer{margin:30px 0;font-size:13px}
+@media(max-width:460px){nav{gap:14px}main{padding-top:25px}input,select{width:135px}}

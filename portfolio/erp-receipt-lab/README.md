@@ -2,6 +2,25 @@
 
 这是 ERP 的一个完整业务子流程，不是全套 ERP。参考[采购数字化实施 JD](https://maker.haier.net/client/job/detail/id/10233747)所说的采购流程、系统实施和交付验证；三单匹配参考 [Odoo 采购控制说明](https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/purchase/manage_deals/control_bills.html)。岗位是职责参考，不表示满足其资历要求。本项目不接任何真实 ERP。
 
+## 有界面的本地 Web App
+
+Windows 安装 Python 3.10+ 后，在当前项目目录双击 **启动ERP.bat**，或从仓库根目录运行：
+ 
+```bat
+py portfolio/erp-receipt-lab/web_app.py --open
+```
+
+浏览器打开 **http://127.0.0.1:8765/**。本机运行、不用买服务器或部署到公网。窗口保持打开；结束时按 Ctrl+C。数据库默认保存在当前用户主目录的 `erp-web-demo.sqlite3`，关掉再打开记录仍在。用 `--db 另一个文件.sqlite3` 可以另开练习；端口冲突时传 `--port 8766`。如 Python 可用但页面没自动打开，手动输入终端提示的地址。
+
+**第一次操作：**
+
+1. 工作台点「新建模拟请购单」，主管审批后生成采购单。样例有 A=100、B=50，两行独立。
+2. 展开 A 那行，填凭证 `GR01`，给 WH-A 收 60 件；再用 `GR02` 为 WH-B 试收 41，系统会拦住。改成 40 后才能收齐。
+3. A 收到首批 60 后，可以先核票 60；若先尝试 100，就会看到「累计发票数量超过实收」。补收后再核尾票。A、B 都收齐并核票后，首页才显示全部核对完毕。
+4. 在「库存」核对分仓数量，在「审计」看申请、审批、收货和票据的成功流水。重复跑演示时用新的凭证号。
+
+网页通过表单提交业务动作，`web_app.py` 负责页面和输入，继续复用 `model.py` 的校验和 SQLite 事务。UI 不直接改库存。运行 `py -m unittest -v test_web.py`（在项目目录下）可检验网页表单从申请到关单、失败提示、重启后查账。这是本地单用户演示，不能把它直接暴露在公网。
+
 ## 先跑一遍
 
 Windows 下用 Python 3.10+，无需第三方包。在仓库根目录的 CMD 运行：
