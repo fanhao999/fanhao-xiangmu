@@ -21,7 +21,13 @@ def report(cases):
                                             'expected':{'decision':c['decision'],'sources':c['sources']}})
     for m in version.values():
         m['total']=len(cases)
-    return {'versions':version,'categories':categories}
+    changes={'fixed':[],'regressed':[],'still_failing':[]}
+    for c in cases:
+        b,n=(judge(c,c[v]) for v in ('baseline','candidate'))
+        key=('fixed' if n else 'regressed') if b!=n else ('still_failing' if not n else None)
+        if key: changes[key].append(c['id'])
+    return {'versions':version,'categories':categories,'changes':changes,
+            'release_gate':not changes['regressed']}
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--test',action='store_true');a=p.parse_args()
     cases=json.loads(DATA.read_text(encoding='utf-8'));result=report(cases)
@@ -30,4 +36,7 @@ if __name__=='__main__':
         assert result['versions']['candidate']['passed']==4
         assert result['versions']['candidate']['failed'][0]['case']=='E5'
         assert not judge(cases[0],{'decision':'answer','sources':['fake']})
+        assert result['changes']=={'fixed':['E2','E3','E4'],'regressed':[],'still_failing':['E5']}
+        reg=dict(cases[0],candidate={'decision':'insufficient','sources':[]})
+        assert report([reg])['release_gate'] is False
     print(json.dumps(result,ensure_ascii=False,indent=2))

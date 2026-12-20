@@ -35,5 +35,12 @@ if __name__=='__main__':
         assert r[0]['landed']=='1050.00'
         assert any(x['supplier']=='丙' and x['reasons']==['不能按时到货'] for x in r)
         assert any(x['supplier']=='丁' and x['reasons']==['数量不足'] for x in r)
-    print(json.dumps({'offers':r,'recommendation':next((x['supplier'] for x in r if x['eligible']),None)},
+    eligible=[x for x in r if x['eligible']]
+    backup=eligible[1]['supplier'] if len(eligible)>1 else None
+    gap=str(Decimal(eligible[1]['landed'])-Decimal(eligible[0]['landed'])) if backup else None
+    if a.test:
+        assert backup=='甲' and gap=='30.00'
+        assert not any(row['eligible'] for row in evaluate(a.file,100,date(2026,12,22)))
+    print(json.dumps({'offers':r,'recommendation':eligible[0]['supplier'] if eligible else None,
+                      'backup':backup,'backup_premium':gap,'manual_review':not eligible},
                      ensure_ascii=False,indent=2))

@@ -30,3 +30,9 @@ py portfolio/data-quality-audit/run.py --test
 此版是 CSV 质量审计，输出 JSON。不是数据仓库或自动修复工具。
 
 面试建议：先解释你在解决谁的什么问题，再现场跑样例和一个失败用例。若初版由 AI 帮写，说明协作方式，重点讲你亲手验证或修改过的部分。
+
+### 新增：可交接的异常工单
+```bat
+py portfolio/data-quality-audit/run.py --issues-csv data-issues-v2.csv
+```
+导出保留原始表格行号，一行一个问题，方便退回核实。JSON 另外给出通过率和各规则的命中数；一个订单可同时有多个问题，所以命中数之和不一定等于异常行数。不会改原表或覆盖已存在的导出文件。
