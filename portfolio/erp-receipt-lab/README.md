@@ -1,8 +1,8 @@
 # ERP 实施｜微型采购、库存与应付核对
 
-这是 ERP 的一个完整业务子流程，不是全套 ERP。参考[采购数字化实施 JD](https://maker.haier.net/client/job/detail/id/10233747)所说的采购流程、系统实施和交付验证；三单匹配参考 [Odoo 采购控制说明](https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/purchase/manage_deals/control_bills.html)。岗位是职责参考，不表示满足其资历要求。本项目不接任何真实 ERP。
+订购 100 件，两个仓库各收一部分。采购单、收货单和发票的数量对得上，才继续核票。这里用 SQLite 记录单据，不连接企业 ERP。
 
-## 有界面的本地 Web App
+## 打开网页
 
 Windows 安装 Python 3.10+ 后，在当前项目目录双击 **启动ERP.bat**，或从仓库根目录运行：
  
@@ -21,7 +21,7 @@ py portfolio/erp-receipt-lab/web_app.py --open
 
 网页通过表单提交业务动作，`web_app.py` 负责页面和输入，继续复用 `model.py` 的校验和 SQLite 事务。UI 不直接改库存。运行 `py -m unittest -v test_web.py`（在项目目录下）可检验网页表单从申请到关单、失败提示、重启后查账。这是本地单用户演示，不能把它直接暴露在公网。
 
-## 先跑一遍
+## 命令行
 
 Windows 下用 Python 3.10+，无需第三方包。在仓库根目录的 CMD 运行：
 
@@ -37,7 +37,7 @@ py portfolio/erp-receipt-lab/run.py --db erp-demo-v2.sqlite3
 py portfolio/erp-receipt-lab/run.py --db erp-demo-v2.sqlite3 --show
 ```
 
-## 从一张单理解系统
+## 单据怎么走
 
 1. **主数据**：物料 A、B；供应商 S01；仓库 WH-A、WH-B。业务单据引用这些编号，不把名称当关联键。
 2. **请购与审批**：申请人填 A=100、B=50，主管审批。系统阻止申请人自己批准，也不允许审批前下单。
@@ -46,13 +46,15 @@ py portfolio/erp-receipt-lab/run.py --db erp-demo-v2.sqlite3 --show
 5. **订单、收货、发票三单匹配**：只收到 60 件时，可匹配 60 件发票，不能匹配 100 件；数量对但票面单价错，也会被拦截。收到剩余 40 件后才匹配尾票。
 6. **审计**：成功操作记录角色、单号和业务动作。失败操作不写入成功流水；演示会另外打印拦截原因。
 
-## 面试官可能追问
+## 几条容易出错的规则
 
 - **为什么收货必须有事务？** 收货单和库存流水是一次业务动作。如果库存写失败，收货单也必须撤销，否则采购显示已收而仓库没账。自测会人为制造一次库存写失败来验证回滚。
 - **库存从哪里来？** 汇总库存流水（按仓库和物料）。采购单只表示承诺，审批或下单都不会增加库存。
 - **怎么防止重记？** 收货凭证号唯一；新增前在同一事务中检查剩余量。分批正常收货用不同的凭证号。
 - **怎么验收？** 先用正常单走通，再覆盖未审批下单、部分收货、超收、重复凭证、价差、超已收开票、库存失败回滚。详见 [UAT 验收表](UAT.md)。
 
-代码入口是 `run.py`，规则是 `model.py`，表和关系在 `schema.sql`。动手题：把第二次收货改成 39 件（先不要跑尾票那步），预测结果：A 已收 99 仍待收 1，WH-B 库存 39，尾票 40 件此时不得通过。
+表结构在 `schema.sql`，业务规则在 `model.py`。把第二批收货从 40 改成 39：A 共收 99 件，WH-B 在库 39 件，尾票 40 件此时不能通过。
 
-范围边界：单币种、单行收货/发票凭证、无退货/税额/总账/付款。角色是业务模拟，不是登录鉴权；本地 SQLite，不是可用于企业生产的系统。仅把亲手验证过的内容写成个人实践。
+范围边界：单币种、单行收货/发票凭证、无退货/税额/总账/付款。角色是业务模拟，不是登录鉴权；本地 SQLite，不是可用于企业生产的系统。
+
+参考：[采购数字化实施岗位职责](https://maker.haier.net/client/job/detail/id/10233747) · [Odoo 三单匹配说明](https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/purchase/manage_deals/control_bills.html)
